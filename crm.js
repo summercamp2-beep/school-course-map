@@ -1,4 +1,4 @@
-/* 開發進度儲存在本機瀏覽器，不會上傳至公開 GitHub Pages。 */
+/* 學校開發進度儲存在本機瀏覽器，不會上傳至公開 GitHub Pages；不收集個人資料。 */
 (function(){
 'use strict';
 const KEY='school-course-map-crm-v1';
