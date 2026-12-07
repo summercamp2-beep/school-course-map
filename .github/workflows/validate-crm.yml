@@ -28,6 +28,6 @@ jobs:
           vm.runInContext(fs.readFileSync('other-schools.js','utf8'),ctx);
           const a=ctx.window.SCHOOL_DATA,b=ctx.window.OTHER_SCHOOLS;
           if(a.length!==142||b.length<600)throw new Error('school records missing: '+a.length+'/'+b.length);
-          for(const key of ['crm.js','id="crmFilter"','id="crmExport"','id="crmImport"','schoolCrmStatus','crmClasses'])if(!html.includes(key))throw new Error('missing '+key);
+          for(const key of ['crm.js','id="crmFilter"','id="crmExport"','id="crmImport"','addEditor(d','popupForSchool(d)','crmClasses'])if(!html.includes(key))throw new Error('missing '+key);
           console.log('syntax OK, active='+a.length+', other='+b.length);
           NODE
