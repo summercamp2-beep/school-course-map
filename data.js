@@ -130,14 +130,19 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "臺北市",
-    "school": "市附小",
+    "school": "臺北市立大學附設實驗國民小學",
     "classes": 3,
     "students": 60,
     "types": [
       "國小美語"
     ],
-    "lat": null,
-    "lng": null
+    "lat": 25.0363326,
+    "lng": 121.5152734,
+    "short_name": "市附小",
+    "address": "臺北市中正區公園路29號",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "校址門牌點位",
+    "location_score": 100
   },
   {
     "city": "臺北市",
@@ -381,14 +386,19 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "臺北市",
-    "school": "華砇(關渡校)",
+    "school": "臺北市關渡華砇實驗教育機構",
     "classes": 1,
     "students": 16,
     "types": [
       "國小程式"
     ],
-    "lat": null,
-    "lng": null
+    "lat": 25.1283202,
+    "lng": 121.4671705,
+    "short_name": "華砇(關渡校)",
+    "address": "臺北市北投區中央北路四段540巷11號",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "校址門牌點位",
+    "location_score": 100
   },
   {
     "city": "臺北市",
@@ -1237,18 +1247,22 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "新北市",
-    "school": "淡海",
+    "school": "新北市淡水區淡海國民小學",
     "classes": 5,
     "students": 92,
     "types": [
       "國小程式",
       "國小美語"
     ],
-    "lat": null,
-    "lng": null,
+    "lat": 25.1952869,
+    "lng": 121.4292704,
     "address": "新北市淡水區新市二路二段81號",
     "official_school_name": "市立淡海國小",
-    "moe_school_code": "013603"
+    "moe_school_code": "013603",
+    "short_name": "淡海",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "校址門牌點位",
+    "location_score": 100
   },
   {
     "city": "新北市",
@@ -1380,14 +1394,19 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "新北市",
-    "school": "裕德",
+    "school": "新北市私立裕德雙語高級中學附設小學部",
     "classes": 2,
     "students": 34,
     "types": [
       "國小程式"
     ],
-    "lat": null,
-    "lng": null
+    "lat": 24.9829771,
+    "lng": 121.4395846,
+    "short_name": "裕德",
+    "address": "新北市土城區擺接堡路1號",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "校址門牌點位",
+    "location_score": 100
   },
   {
     "city": "新北市",
@@ -1688,14 +1707,19 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "新竹市",
-    "school": "康橋(新竹)",
+    "school": "康橋國際學校新竹校區",
     "classes": 4,
     "students": 58,
     "types": [
       "國小程式"
     ],
-    "lat": null,
-    "lng": null
+    "lat": 24.7701228,
+    "lng": 120.9661213,
+    "short_name": "康橋(新竹)",
+    "address": "新竹市東區柴橋路95號",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "門牌地址定位",
+    "location_score": 98.9
   },
   {
     "city": "新竹市",
@@ -1715,14 +1739,19 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "新竹市",
-    "school": "竹科實小",
+    "school": "國立新竹科學園區實驗高級中等學校國小部",
     "classes": 3,
     "students": 28,
     "types": [
       "國小程式"
     ],
-    "lat": null,
-    "lng": null
+    "lat": 24.77745,
+    "lng": 121.01618,
+    "short_name": "竹科實小",
+    "address": "新竹市東區介壽路300號",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "校址門牌點位",
+    "location_score": 100
   },
   {
     "city": "新竹市",
@@ -1822,14 +1851,19 @@ window.SCHOOL_DATA = [
   },
   {
     "city": "新竹縣",
-    "school": "康乃爾",
+    "school": "新竹縣私立康乃薾國民中小學",
     "classes": 1,
     "students": 15,
     "types": [
       "國小程式"
     ],
-    "lat": null,
-    "lng": null
+    "lat": 24.8062613,
+    "lng": 121.0349039,
+    "short_name": "康乃爾",
+    "address": "新竹縣竹北市六家一路二段115號",
+    "location_source": "學校官方地址＋ArcGIS Geocoding 2026-12-07",
+    "location_match": "門牌地址定位",
+    "location_score": 97.8
   },
   {
     "city": "桃園市",
