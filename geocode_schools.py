@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""核對教育部114學年國小地址後，以 OSM Nominatim 定位；無法確認的不畫圖釘。"""
+"""核對教育部114學年國小地址後，以 OSM Nominatim 定位；不確認的不畫圖釘。一次性任務。"""
 import csv,io,json,re,time,urllib.request,urllib.parse
 from pathlib import Path
 P=Path('data.js')
