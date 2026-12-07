@@ -71,3 +71,5 @@ def main():
   print('定位完成統計',dict(counts),flush=True)
   print('未定位學校',[(x[0],x[1]) for x in result if x[2]=='待確認'],flush=True)
 if __name__=='__main__':main()
+
+# run bulk GIS
