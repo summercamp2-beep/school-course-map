@@ -10,3 +10,5 @@ for url in [BASE+'?f=pjson', BASE+'/query?'+urllib.parse.urlencode({'where':'1=1
   if 'fields' in d:print('FIELDS',[(x['name'],x.get('alias')) for x in d['fields']]);print('OBJECTID',d.get('objectIdField'))
   if 'features' in d:print('SAMPLE:', json.dumps(d['features'][:2],ensure_ascii=False)[:4000])
  except Exception as e:print('ERR',repr(e))
+
+# diagnose
