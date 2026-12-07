@@ -1,6 +1,9 @@
 name: 核對國小地址與地圖定位
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'geocode_schools.py'
 permissions:
   contents: write
 jobs:
