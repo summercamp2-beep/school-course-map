@@ -1,0 +1,25 @@
+name: 核對國小地址與地圖定位
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 核對校名地址並定位
+        run: python geocode_schools.py
+      - name: 提交已確認學校座標
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js 定位結果.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "加入已核對國小校址及地圖標記"
+            git push
+          fi
