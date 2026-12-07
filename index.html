@@ -12,34 +12,37 @@ header{height:90px;padding:16px 25px;background:#fff;border-bottom:1px solid var
 .mapbox{position:relative;overflow:hidden;border:1px solid var(--line);background:#eef5f7;border-radius:16px}#map{height:100%;width:100%;z-index:1}.mapnotice{position:absolute;z-index:800;top:13px;left:13px;background:rgba(255,255,255,.95);padding:11px 14px;border-radius:10px;max-width:330px;box-shadow:0 3px 16px #0d365a17;border:1px solid #e0e9eb;font-size:12px;line-height:1.6}.mapnotice b{font-size:14px}.mapnotice span{color:var(--muted)}
 .sidebar{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:0}.filters{padding:18px 16px 11px;border-bottom:1px solid var(--line)}.filters h2{font-size:18px;margin:0 0 12px}.search{width:100%;outline:0;border:1px solid #d4e0e8;border-radius:10px;padding:11px 12px;font-size:14px;margin-bottom:9px}select{width:100%;background:#fff;border:1px solid #d4e0e8;border-radius:10px;padding:10px;font-size:13px;color:var(--ink);margin-bottom:9px}.toggles{display:flex;gap:6px}.toggles button{flex:1;padding:8px 5px;font-size:12px;cursor:pointer;border:1px solid #dce5ea;background:#fff;border-radius:8px;color:#5b7081}.toggles button.active{background:#176d88;color:#fff;border-color:#176d88}.count{padding:10px 16px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}.listing{overflow-y:auto;flex:1}.school{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:13px 16px;border-bottom:1px solid #eef2f5;background:#fff;cursor:pointer}.school:hover,.school.active{background:#f0f8fb}.school strong{font-size:14px}.school small{display:block;font-size:11px;color:var(--muted);margin-top:5px}.num{font-size:12px;white-space:nowrap;color:#678}.num b{font-size:16px;color:#12677b}.info{border-top:1px solid var(--line);padding:14px 16px;min-height:123px;background:#f8fbfc}.info h3{margin:0 0 6px;font-size:17px}.info p{font-size:12px;line-height:1.6;margin:5px 0;color:#61788a}.info a{font-size:12px;color:#006b96;font-weight:750}.empty{padding:25px 12px;text-align:center;color:#9aaab5;font-size:13px}
 .school-pin.other{background:#8696a4;opacity:.9;width:31px;height:31px;font-size:16px}.school.other .num{color:#8292a0}.school-pin{width:37px;height:37px;border-radius:50%;background:#147b91;border:3px solid white;box-shadow:0 3px 9px #05334536;color:white;display:grid;place-items:center;font-size:19px}.maplibregl-popup-content{font-family:inherit;font-size:13px;line-height:1.5}.maplibregl-popup-content b{font-size:15px}
+.crm-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0 0}.crm-toolbar button{border:1px solid #d0dfe7;border-radius:8px;background:#fff;color:#176d88;font-size:12px;padding:7px 9px;cursor:pointer}.crm-toolbar button:hover{background:#eaf5f7}.crm-note{font-size:11px;color:#768594;line-height:1.5;margin-top:7px}.crm-summary{font-size:12px;color:#44576b;background:#f2f7fa;padding:9px 12px;border-radius:9px;margin-top:8px}.crm-select{width:100%;padding:9px 11px;border:1px solid #b9d2e0;border-radius:9px;background:white;margin:7px 0;color:#203b53;font-weight:700}.crm-status{display:inline-block;border-radius:9px;font-size:11px;padding:2px 6px;background:#eef4f7;color:#51687a}.school-pin.crm-untouched{background:#8797a7}.school-pin.crm-contacted{background:#e1a43b}.school-pin.crm-negotiating{background:#a378d2}.school-pin.crm-pilot{background:#14a6a6}.school-pin.crm-partner{background:#167f99}.school-pin.crm-paused{background:#9b9b9b}.crm-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px}.crm-legend span{white-space:nowrap}.crm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:baseline}.crm-dot.crm-untouched{background:#8797a7}.crm-dot.crm-contacted{background:#e1a43b}.crm-dot.crm-negotiating{background:#a378d2}.crm-dot.crm-pilot{background:#14a6a6}.crm-dot.crm-partner{background:#167f99}.crm-dot.crm-paused{background:#9b9b9b}
 footer{font-size:11px;color:#73899a;text-align:center;padding:0 12px 13px}.maplibregl-ctrl-attrib{font-size:10px!important}
 @media(max-width:850px){header{height:auto;padding:13px 16px}.brand{font-size:19px}.topright{display:none}.stats{padding:9px 10px}.main{grid-template-columns:1fr;grid-template-rows:55vh minmax(430px,1fr);height:auto;min-height:unset;padding:0 10px 10px}.mapbox{min-height:370px}.sidebar{min-height:480px}.metric{padding:9px 10px}.metric strong{font-size:19px}.metric small{font-size:10px}.mapnotice{font-size:11px;max-width:245px;padding:8px 10px}.mapnotice b{font-size:12px}}
 </style></head>
 <body>
 <header><div><div class="eyebrow">TAIWAN SCHOOL NETWORK · 115學年度第1學期</div><div class="brand">台灣國小開課互動地圖</div><div class="subtitle">台灣資訊教育發展協會｜程式教育 × ESL 美語</div></div><div class="topright"><span class="tag">🗺️ 全台地圖</span><span class="tag">🏫 北部資料先行</span></div></header>
 <section class="stats"><div class="metric"><small>國小開課紀錄</small><strong id="schoolTotal">—</strong></div><div class="metric"><small>開課班數</small><strong id="classTotal">—</strong></div><div class="metric"><small>學生人次</small><strong id="studentTotal">—</strong></div></section>
-<main class="main"><section class="mapbox"><div id="map" aria-label="台灣真實街道地圖"></div><div class="mapnotice"><b>🏫 全台國小地圖｜北部資料</b><div><b style="color:#147b91">●</b> 藍色：協會有開課　<b style="color:#8696a4">●</b> 灰色：尚無協會紀錄</div><span>放大地圖即可顯示灰色學校圖標；點選圖標查看學校資料。</span></div></section>
-<aside class="sidebar"><div class="filters"><h2>學校開課查詢</h2><input class="search" id="search" placeholder="搜尋學校名稱／縣市" aria-label="搜尋學校"><select id="city" aria-label="選擇縣市"><option value="全部">全台／全部縣市</option></select><div class="toggles status-tabs" style="margin-bottom:9px"><button data-status="全部" class="active">全部學校</button><button data-status="有開課">協會已開課</button><button data-status="其他">尚無紀錄</button></div><div class="toggles"><button data-type="全部" class="active">課程全部</button><button data-type="國小程式">程式</button><button data-type="國小美語">美語</button></div></div><div class="count" id="resultCount"></div><div class="listing" id="listing"></div><div class="info" id="info"><h3>選擇學校</h3><p>可從右側點選學校，或點擊地圖上的學校圖標。</p></div></aside></main>
-<footer>底圖資料 © OpenStreetMap contributors ｜ 藍色為協會115-1開課表紀錄；灰色代表未列入該表，並非學校沒有開課 ｜ 灰色學校位置主要取自110學年度GIS</footer>
-<script src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script><script src="data.js"></script><script src="other-schools.js"></script>
+<main class="main"><section class="mapbox"><div id="map" aria-label="台灣真實街道地圖"></div><div class="mapnotice"><b>🏫 全台國小地圖｜北部資料</b><div><b style="color:#147b91">●</b> 藍色：協會有開課　<b style="color:#8696a4">●</b> 灰色：尚無協會紀錄</div><div class="crm-legend"><span><i class="crm-dot crm-partner"></i>已合作</span><span><i class="crm-dot crm-untouched"></i>尚未聯繫</span><span><i class="crm-dot crm-contacted"></i>已聯繫</span><span><i class="crm-dot crm-negotiating"></i>洽談中</span><span><i class="crm-dot crm-pilot"></i>試辦中</span><span><i class="crm-dot crm-paused"></i>暫緩</span></div><span>僅顯示學校 🏫 圖標；放大地圖可查看更多學校。</span></div></section>
+<aside class="sidebar"><div class="filters"><h2>學校開課查詢</h2><input class="search" id="search" placeholder="搜尋學校名稱／縣市" aria-label="搜尋學校"><select id="city" aria-label="選擇縣市"><option value="全部">全台／全部縣市</option></select><div class="toggles status-tabs" style="margin-bottom:9px"><button data-status="全部" class="active">全部學校</button><button data-status="有開課">協會已開課</button><button data-status="其他">尚無紀錄</button></div><div class="toggles"><button data-type="全部" class="active">課程全部</button><button data-type="國小程式">程式</button><button data-type="國小美語">美語</button></div><label for="crmFilter" style="font-size:12px;color:#5b7081;display:block;margin:12px 0 4px">學校開發進度</label><select id="crmFilter"><option value="全部">全部進度</option><option>尚未聯繫</option><option>已聯繫</option><option>洽談中</option><option>試辦中</option><option>已合作</option><option>暫緩</option></select><div class="crm-toolbar"><button id="crmExport" type="button">匯出進度備份</button><button id="crmImport" type="button">匯入進度備份</button><input id="crmFile" type="file" accept=".json,application/json" style="display:none"></div><div class="crm-note">進度僅儲存在此瀏覽器，不會公開上傳。換裝置時請匯出／匯入備份。</div><div id="crmSummary" class="crm-summary"></div></div><div class="count" id="resultCount"></div><div class="listing" id="listing"></div><div class="info" id="info"><h3>選擇學校</h3><p>可從右側點選學校，或點擊地圖上的學校圖標。</p></div></aside></main>
+<footer>開發進度僅儲存在此瀏覽器；避免填寫個資或機密資訊 ｜ 底圖資料 © OpenStreetMap contributors ｜ 藍色為協會115-1開課表紀錄；灰色代表未列入該表，並非學校沒有開課 ｜ 灰色學校位置主要取自110學年度GIS</footer>
+<script src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script><script src="data.js"></script><script src="other-schools.js"></script><script src="crm.js"></script>
 <script>
 (function(){'use strict';
 const ACTIVE=window.SCHOOL_DATA||[],OTHER=window.OTHER_SCHOOLS||[],CITIES={'基隆市':[25.1276,121.7392],'臺北市':[25.033,121.5654],'新北市':[25.011,121.462],'桃園市':[24.9937,121.301],'新竹市':[24.804,120.971],'新竹縣':[24.839,121.018],'宜蘭縣':[24.75,121.754]};
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('zh-TW'),$=id=>document.getElementById(id);
-let filterCity='全部',filterType='全部',filterStatus='全部',q='',selected=null,markers=[],loaded=false;
+let filterCity='全部',filterType='全部',filterStatus='全部',crmFilter='全部',q='',selected=null,markers=[],loaded=false;
 const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[121.05,24.45],zoom:8,attributionControl:true});
 map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
 map.on('style.load',()=>{for(const layer of map.getStyle().layers){if(layer.type!=='symbol')continue;try{map.setPaintProperty(layer.id,'icon-opacity',0)}catch(e){}if(/poi|transit|station|airport|housenumber|amenity|shop|building-number/i.test(layer.id)){try{map.setLayoutProperty(layer.id,'visibility','none')}catch(e){}}}});
 map.on('load',()=>{loaded=true;draw()});
 const all=()=>ACTIVE.map(d=>({...d,active:true})).concat(OTHER.map(d=>({...d,active:false,types:[],classes:0,students:0})));
-const DATA=all();
+const DATA=all();const CRM=window.SCHOOL_CRM;
+const crmClasses={'尚未聯繫':'crm-untouched','已聯繫':'crm-contacted','洽談中':'crm-negotiating','試辦中':'crm-pilot','已合作':'crm-partner','暫緩':'crm-paused'};
 const hasCoords=d=>d.lat!=null&&d.lng!=null&&Number.isFinite(Number(d.lat))&&Number.isFinite(Number(d.lng));
-const makePin=d=>{const el=document.createElement('div');el.className='school-pin'+(d.active?'':' other');el.textContent='🏫';el.title=d.school+(d.active?'（協會已開課）':'（尚無協會開課紀錄）');return el};
+const makePin=d=>{const el=document.createElement('div');el.className='school-pin '+(crmClasses[CRM.get(d)]||'crm-untouched');el.textContent='🏫';el.title=d.school+'（'+CRM.get(d)+'）';return el};
 function visible(){
  return DATA.filter(d=>(filterCity==='全部'||d.city===filterCity)
  &&(filterStatus==='全部'||(filterStatus==='有開課'?d.active:!d.active))
  &&(filterType==='全部'||(d.active&&d.types.includes(filterType)))
+ &&(crmFilter==='全部'||CRM.get(d)===crmFilter)
  &&((d.city+' '+d.school+' '+(d.short_name||'')+' '+(d.address||'')).toLowerCase().includes(q.toLowerCase())));
 }
 function gotoSchool(i){
@@ -48,8 +51,11 @@ function gotoSchool(i){
  $('info').innerHTML='<h3>'+escapeHtml(d.school)+' <small style="font-size:12px;color:#789">'+escapeHtml(d.city)+'</small></h3>'
  +'<p><strong>'+(d.active?'協會已有開課紀錄':'尚無協會115-1開課紀錄')+'</strong></p>'
  +(d.active?'<p>'+escapeHtml(d.types.join('、'))+'｜'+d.classes+'班｜'+d.students+'人次</p>':'<p>僅代表未列入本協會115-1開課表，不代表學校沒有其他課程。</p>')
+ +'<label for="schoolCrmStatus" style="font-size:12px;font-weight:700">開發狀態</label><select id="schoolCrmStatus" class="crm-select">'+CRM.statuses.map(x=>'<option value="'+escapeHtml(x)+'"'+(CRM.get(d)===x?' selected':'')+'>'+escapeHtml(x)+'</option>').join('')+'</select>'
+ +'<p style="font-size:11px;color:#8797a5">最後變更：'+(CRM.modified(d)?new Date(CRM.modified(d)).toLocaleString('zh-TW'):'尚無手動變更')+'（此裝置）</p>'
  +'<p>'+escapeHtml(d.address||'地址待核對')+'</p>'
  +'<a target="_blank" rel="noopener" href="'+url+'">開啟 Google 地圖查詢校址 ↗</a>';
+ const sel=$('schoolCrmStatus');if(sel)sel.onchange=e=>{if(CRM.save(d,e.target.value))gotoSchool(i)};
  document.querySelectorAll('.school').forEach(el=>el.classList.toggle('active',Number(el.dataset.index)===i));
  if(hasCoords(d))map.flyTo({center:[Number(d.lng),Number(d.lat)],zoom:15,duration:600});
 }
@@ -63,7 +69,7 @@ function renderMarkers(arr){
  for(const d of arr){
    if(!hasCoords(d)||(!d.active&&!showOther)||!inViewport(d))continue;
    const i=DATA.indexOf(d);
-   const detail=d.active?'協會已開課｜'+d.classes+'班・'+d.students+'人次':'尚無協會115-1開課紀錄';
+   const detail=(d.active?'協會已開課｜'+d.classes+'班・'+d.students+'人次':'尚無協會115-1開課紀錄')+'｜開發狀態：'+CRM.get(d);
    const popup=new maplibregl.Popup({offset:20,maxWidth:'285px'}).setHTML('<b>'+escapeHtml(d.school)+'</b><div>'+escapeHtml(d.city)+'｜'+escapeHtml(detail)+'</div><div>'+escapeHtml(d.address||'')+'</div>');
    const marker=new maplibregl.Marker({element:makePin(d),anchor:'center'}).setLngLat([Number(d.lng),Number(d.lat)]).setPopup(popup).addTo(map);
    marker.getElement().addEventListener('click',()=>gotoSchool(i));markers.push(marker);
@@ -75,9 +81,11 @@ function draw(){
  $('classTotal').textContent=fmt(active.reduce((n,d)=>n+d.classes,0))+' 班';
  $('studentTotal').textContent=fmt(active.reduce((n,d)=>n+d.students,0))+' 人次';
  $('resultCount').textContent='符合條件：'+arr.length+'所（已開課 '+active.length+'、尚無紀錄 '+other.length+'）｜地圖定位 '+arr.filter(hasCoords).length+'所';
+ const summary=CRM.statuses.map(x=>x+' '+DATA.filter(d=>CRM.get(d)===x).length+'所').join('｜');
+ $('crmSummary').textContent=summary;
  $('listing').innerHTML=arr.length?arr.slice(0,300).map(d=>{
  const i=DATA.indexOf(d);
- return '<div class="school '+(d.active?'':'other ')+(selected===i?'active':'')+'" data-index="'+i+'" tabindex="0" role="button"><div><strong>'+escapeHtml(d.school)+'</strong><small>'+escapeHtml(d.city)+' · '+(d.active?escapeHtml(d.types.map(x=>x.replace('國小','')).join('＋')):'尚無協會開課紀錄')+'</small></div><div class="num">'+(d.active?'<b>'+d.students+'</b>人次<br>'+d.classes+'班':'<span style="color:#8997a5">待開發</span>')+'</div></div>'}).join('')+(arr.length>300?'<div class="empty">名單僅顯示前300筆，請使用搜尋或選擇縣市縮小範圍。</div>':''):'<div class="empty">沒有符合條件的學校</div>';
+ return '<div class="school '+(d.active?'':'other ')+(selected===i?'active':'')+'" data-index="'+i+'" tabindex="0" role="button"><div><strong>'+escapeHtml(d.school)+'</strong><small>'+escapeHtml(d.city)+' · '+(d.active?escapeHtml(d.types.map(x=>x.replace('國小','')).join('＋')):'尚無協會開課紀錄')+'</small></div><div class="num">'+(d.active?'<b>'+d.students+'</b>人次<br>'+d.classes+'班':'<span style="color:#8997a5">待開發</span>')+'<br><span class="crm-status">'+escapeHtml(CRM.get(d))+'</span></div></div>'}).join('')+(arr.length>300?'<div class="empty">名單僅顯示前300筆，請使用搜尋或選擇縣市縮小範圍。</div>':''):'<div class="empty">沒有符合條件的學校</div>';
  document.querySelectorAll('.school').forEach(el=>{el.onclick=()=>gotoSchool(Number(el.dataset.index));el.onkeydown=e=>{if(e.key==='Enter')gotoSchool(Number(el.dataset.index))}});
  renderMarkers(arr);
 }
@@ -86,6 +94,11 @@ $('city').onchange=e=>{filterCity=e.target.value;selected=null;if(CITIES[filterC
 $('search').oninput=e=>{q=e.target.value.trim();selected=null;draw()};
 document.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{filterType=b.dataset.type;document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b));selected=null;draw()});
 document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{filterStatus=b.dataset.status;document.querySelectorAll('[data-status]').forEach(x=>x.classList.toggle('active',x===b));if(filterStatus==='其他'&&map.getZoom()<9.2)map.flyTo({zoom:9.8});selected=null;draw()});
+$('crmFilter').onchange=e=>{crmFilter=e.target.value;selected=null;draw()};
+$('crmExport').onclick=()=>CRM.exportJSON();
+$('crmImport').onclick=()=>$('crmFile').click();
+$('crmFile').onchange=async e=>{await CRM.importJSON(e.target.files[0],DATA);e.target.value=''};
+window.addEventListener('school-crm-changed',()=>{draw();if(selected!=null)gotoSchool(selected)});
 map.on('moveend',()=>renderMarkers(visible()));
 draw();
 })();
