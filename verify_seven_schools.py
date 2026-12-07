@@ -16,3 +16,5 @@ for name,addr in schools:
   print('SCHOOL',name,addr,'RESULT',json.dumps([{k:p.get(k) for k in ('lat','lon','type','addresstype','display_name','name')} for p in res],ensure_ascii=False),flush=True)
  except Exception as e:print('ERROR',name,str(e),flush=True)
  time.sleep(1.3)
+
+# verify addresses
