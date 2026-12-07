@@ -9,12 +9,13 @@ schools=[
  ("康乃爾","新竹縣竹北市六家一路二段115號")
 ]
 for name,addr in schools:
- url='https://nominatim.openstreetmap.org/search?'+urllib.parse.urlencode({'q':addr+', Taiwan','format':'jsonv2','addressdetails':1,'limit':3,'countrycodes':'tw','accept-language':'zh-TW'})
- try:
-  req=urllib.request.Request(url,headers={'User-Agent':'SchoolMap-SchoolLocations/1.0 (https://github.com/summercamp2-beep/school-course-map)'})
-  with urllib.request.urlopen(req,timeout=30) as r:res=json.load(r)
-  print('SCHOOL',name,addr,'RESULT',json.dumps([{k:p.get(k) for k in ('lat','lon','type','addresstype','display_name','name')} for p in res],ensure_ascii=False),flush=True)
- except Exception as e:print('ERROR',name,str(e),flush=True)
- time.sleep(1.3)
-
-# verify addresses
+ url='https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?'+urllib.parse.urlencode({'SingleLine':addr,'f':'json','outFields':'*','maxLocations':3,'countryCode':'TWN'})
+ url2='https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?'+urllib.parse.urlencode({'SingleLine':addr,'f':'json','outFields':'*','maxLocations':3,'countryCode':'TWN'})
+ for urlx in [url2,url]:
+  try:
+   req=urllib.request.Request(urlx,headers={'User-Agent':'Taiwan School Course Map/1.0'})
+   with urllib.request.urlopen(req,timeout=25) as r: res=json.load(r)
+   print('SCHOOL',name, 'CANDIDATES',json.dumps([{'score':c.get('score'),'address':c.get('address'),'location':c.get('location'),'attributes':{'Addr_type':c.get('attributes',{}).get('Addr_type'),'Match_addr':c.get('attributes',{}).get('Match_addr')}} for c in res.get('candidates',[])],ensure_ascii=False), 'error',res.get('error'), flush=True)
+   if res.get('candidates'):break
+  except Exception as e:print('ERROR',name,str(e),flush=True)
+ time.sleep(0.5)
