@@ -15,7 +15,7 @@ def clean_name(s):
     for word in ("國民小學","國小部","國小","實驗教育學校"):s=s.replace(word,"")
     return re.sub(r"\s+","",s)
 def locate(query):
-    url="https://nominatim.openstreetmap.org/search?"+urllib.parse.urlencode({"q":query,"format":"jsonv2","limit":3,"countrycodes":"tw","addressdetails":1})
+    url="https://nominatim.openstreetmap.org/search?"+urllib.parse.urlencode({"q":query,"format":"jsonv2","limit":3,"countrycodes":"tw","addressdetails":1,"accept-language":"zh-TW"})
     try:return json.loads(download(url))
     except Exception as e:
         print("地理定位服務失敗",str(e)[:150]);return []
