@@ -1,0 +1,33 @@
+name: 驗證地圖開發進度功能
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - index.html
+      - crm.js
+      - data.js
+      - other-schools.js
+permissions: {contents: read}
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: 檢查語法與資料數量
+        run: |
+          node --check crm.js
+          node - <<'NODE'
+          const fs=require('fs'),vm=require('vm');
+          const html=fs.readFileSync('index.html','utf8');
+          const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+          for(const script of scripts)if(script[1].trim())new vm.Script(script[1]);
+          const ctx={window:{}};vm.createContext(ctx);
+          vm.runInContext(fs.readFileSync('data.js','utf8'),ctx);
+          vm.runInContext(fs.readFileSync('other-schools.js','utf8'),ctx);
+          const a=ctx.window.SCHOOL_DATA,b=ctx.window.OTHER_SCHOOLS;
+          if(a.length!==142||b.length<600)throw new Error('school records missing: '+a.length+'/'+b.length);
+          for(const key of ['crm.js','id="crmFilter"','id="crmExport"','id="crmImport"','schoolCrmStatus','crmClasses'])if(!html.includes(key))throw new Error('missing '+key);
+          console.log('syntax OK, active='+a.length+', other='+b.length);
+          NODE
