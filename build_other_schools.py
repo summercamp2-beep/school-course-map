@@ -62,3 +62,5 @@ def main():
     print('來源GIS筆數',len(source),'已有開課學校',len(current),'其餘學校',len(result),dict(counts),flush=True)
     print('各縣市',dict(collections.Counter(d['city'] for d in result)),flush=True)
 if __name__=='__main__':main()
+
+# trigger once
