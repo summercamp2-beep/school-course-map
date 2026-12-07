@@ -1,0 +1,28 @@
+name: 批次定位北部開課國小
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - batch_school_gis.py
+permissions:
+  contents: write
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python batch_school_gis.py
+      - name: 提交地圖座標與核對結果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js 學校GIS核對.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "批次匯入已核對國小真實位置"
+            git pull --rebase origin main
+            git push origin main
+          fi
