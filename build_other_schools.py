@@ -31,7 +31,7 @@ def main():
     official_codes={(norm(d.get('縣市名稱')),school_code(d.get('代碼'))) for d in official}
     result=[];source=[]
     for offset in range(0,4000,1000):
-        q=urllib.parse.urlencode({'where':'1=1','outFields':'*','outSR':4326','returnGeometry':'true','resultOffset':offset,'resultRecordCount':1000,'f':'json'})
+        q=urllib.parse.urlencode({'where':'1=1','outFields':'*','outSR':4326,'returnGeometry':'true','resultOffset':offset,'resultRecordCount':1000,'f':'json'})
         chunk=load(GIS+'?'+q).get('features',[])
         source.extend(chunk)
         if len(chunk)<1000:break
