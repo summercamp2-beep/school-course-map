@@ -24,5 +24,6 @@ jobs:
           git add data.js 定位結果.csv
           if ! git diff --cached --quiet; then
             git commit -m "加入已核對國小校址及地圖標記"
-            git push
+            git pull --rebase origin main
+            git push origin main
           fi
