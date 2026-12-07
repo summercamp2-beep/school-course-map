@@ -1,0 +1,27 @@
+name: 匯入北部尚無協會開課紀錄國小
+on:
+  workflow_dispatch:
+  push:
+    paths: [build_other_schools.py]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: 交叉核對GIS與114學年度學校名錄
+        run: python build_other_schools.py
+      - name: 發布國小位置清單
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add other-schools.js
+          if ! git diff --cached --quiet; then
+            git commit -m "新增北部其他國小位置資料"
+            git pull --rebase origin main
+            git push origin main
+          fi
