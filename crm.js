@@ -3,26 +3,32 @@
 'use strict';
 const KEY='school-course-map-crm-v1';
 const STATUSES=['尚未聯繫','已聯繫','洽談中','試辦中','已合作','暫緩'];
-let store={};
+let store={};let cloudApi=null,cloudRole=null,localStore={};
 try{const data=JSON.parse(localStorage.getItem(KEY)||'{}');if(data&&typeof data==='object'&&!Array.isArray(data))store=data}catch(e){}
+localStore=store;
 const id=d=>String(d.city||'')+'|'+String(d.moe_school_code||d.school_code||d.school);
 const defaultStatus=d=>d.active?'已合作':'尚未聯繫';
 const get=d=>store[id(d)]?.status||defaultStatus(d);
 const modified=d=>store[id(d)]?.updated||'';
 const notes=d=>Array.isArray(store[id(d)]?.notes)?store[id(d)].notes.slice():[];
-function commit(key,entry){
+async function commit(key,entry){
  const next={...store,[key]:entry};
- try{localStorage.setItem(KEY,JSON.stringify(next));store=next}
- catch(e){alert('儲存失敗：瀏覽器儲存空間不足或不允許儲存。請使用匯出備份。');return false}
- window.dispatchEvent(new Event('school-crm-changed'));
- return true;
+ if(cloudApi){
+   if(cloudRole==='viewer'){alert('此帳號為唯讀，不能修改紀錄。');return false}
+   try{await cloudApi.write(key,entry)}catch(e){alert('雲端儲存失敗，資料未修改：'+e.message);return false}
+   store=next;
+ }else{
+   try{localStorage.setItem(KEY,JSON.stringify(next));store=next;localStore=next}
+   catch(e){alert('本機儲存失敗：'+e.message);return false}
+ }
+ window.dispatchEvent(new Event('school-crm-changed'));return true;
 }
-function save(d,status){
+async function save(d,status){
  if(!STATUSES.includes(status))return false;
  const key=id(d),old=store[key]||{},entry={...old,status,updated:new Date().toISOString()};
  return commit(key,entry);
 }
-function addNote(d,text){
+async function addNote(d,text){
  const note=String(text||'').trim();
  if(!note){alert('請輸入洽談紀錄內容。');return false}
  if(note.length>2000){alert('單筆洽談紀錄不可超過2000字。');return false}
@@ -32,7 +38,7 @@ function addNote(d,text){
  arr.push({text:note,at:new Date().toISOString()});
  return commit(key,{...old,notes:arr,updated:new Date().toISOString()});
 }
-function deleteNote(d,index){
+async function deleteNote(d,index){
  const key=id(d),old=store[key]||{},arr=Array.isArray(old.notes)?old.notes.slice():[];
  if(index<0||index>=arr.length)return false;
  if(!confirm('確定刪除此筆洽談紀錄？此動作無法復原。'))return false;
@@ -47,6 +53,7 @@ function exportJSON(){
 }
 async function importJSON(file,known){
  if(!file)return;
+ if(cloudApi){alert('請先登出雲端，再匯入本機備份；重新登入後可選擇上傳本機紀錄，避免覆蓋同仁資料。');return}
  if(file.size>5*1024*1024){alert('檔案超過5MB，無法匯入。');return}
  let payload;
  try{payload=JSON.parse(await file.text())}catch(e){alert('無法讀取 JSON 備份檔');return}
@@ -63,8 +70,20 @@ async function importJSON(file,known){
    incoming[key]={status:val.status,updated:typeof val.updated==='string'?val.updated:'',notes:clean};
  }
  if(!confirm('匯入 '+Object.keys(incoming).length+' 所學校的開發狀態與洽談紀錄，會取代本瀏覽器的現有資料。確定嗎？'))return;
- try{localStorage.setItem(KEY,JSON.stringify(incoming));store=incoming;window.dispatchEvent(new Event('school-crm-changed'));alert('匯入完成：'+Object.keys(incoming).length+' 所學校'+(ignored?'；略過 '+ignored+' 筆無效資料':''))}
+ try{localStorage.setItem(KEY,JSON.stringify(incoming));store=incoming;localStore=incoming;window.dispatchEvent(new Event('school-crm-changed'));alert('匯入完成：'+Object.keys(incoming).length+' 所學校'+(ignored?'；略過 '+ignored+' 筆無效資料':''))}
  catch(e){alert('匯入失敗，請檢查瀏覽器儲存權限')}
 }
-window.SCHOOL_CRM={statuses:STATUSES,get,modified,save,notes,addNote,deleteNote,exportJSON,importJSON,defaultStatus};
+function attachCloud(snapshot,api,role){
+ if(!snapshot||typeof snapshot!=='object'||!api||!['admin','editor','viewer'].includes(role))return;
+ cloudApi=api;cloudRole=role;store=snapshot;
+ window.dispatchEvent(new Event('school-crm-changed'));
+}
+function detachCloud(){
+ cloudApi=null;cloudRole=null;store=localStore;
+ window.dispatchEvent(new Event('school-crm-changed'));
+}
+const localSnapshot=()=>JSON.parse(JSON.stringify(localStore));
+const isCloud=()=>!!cloudApi;
+const canEdit=()=>!cloudApi||cloudRole==='admin'||cloudRole==='editor';
+window.SCHOOL_CRM={statuses:STATUSES,id,get,modified,save,notes,addNote,deleteNote,exportJSON,importJSON,defaultStatus,attachCloud,detachCloud,localSnapshot,isCloud,canEdit};
 })();
