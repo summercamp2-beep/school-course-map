@@ -9,7 +9,7 @@ const show=()=>{
  $('cloudLogin').hidden=connected||!client;
  $('cloudUser').hidden=!connected;
  $('cloudConfigured').hidden=!!client;
- $('cloudWho').textContent=connected?user.email+'（'+({'admin':'管理員','editor':'編輯者','viewer':'唯讀'}[role]||role)+'）'):'';
+ $('cloudWho').textContent=connected?user.email+'（'+({'admin':'管理員','editor':'編輯者','viewer':'唯讀'}[role]||role)+'）':'';
  $('cloudImportLocal').disabled=!connected||role==='viewer';
  $('cloudRefresh').disabled=!connected;
 };
