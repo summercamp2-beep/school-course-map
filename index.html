@@ -114,7 +114,10 @@ function renderMarkers(arr){
  }
  for(const [i,marker] of markerById){
    if(!wanted.has(i)){marker.remove();markerById.delete(i);continue}
-   marker.getElement().className='school-pin '+(crmClasses[CRM.get(DATA[i])]||'crm-untouched');
+   // 保留 maplibregl-marker（定位、transform、anchor 所必需），僅更新進度顏色。
+   const el=marker.getElement();
+   for(const cls of Object.values(crmClasses))el.classList.remove(cls);
+   el.classList.add(crmClasses[CRM.get(DATA[i])]||'crm-untouched');
  }
 }
 function draw(){
