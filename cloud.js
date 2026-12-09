@@ -1,7 +1,7 @@
 /* Supabase 雲端同步：只有具 school_map_members 權限的帳號才能讀寫洽談紀錄。 */
 (function(){
 'use strict';
-let client=null,user=null,role=null,crm=null,schools=[],busy=false;
+let client=null,user=null,role=null,crm=null,schools=[],busy=false,revisions={};
 const $=id=>document.getElementById(id);
 const note=message=>{if($('cloudNotice'))$('cloudNotice').textContent=message};
 const show=()=>{
@@ -28,17 +28,24 @@ async function load(){
    if(error)throw error;
    rows.push(...(data||[]));if(!data||data.length<1000)break;
  }
- const dict={};
- for(const row of rows)dict[row.school_key]={status:row.status,notes:Array.isArray(row.notes)?row.notes:[],updated:row.updated_at};
+ const dict={};revisions={};
+ for(const row of rows){dict[row.school_key]={status:row.status,notes:Array.isArray(row.notes)?row.notes:[],updated:row.updated_at};revisions[row.school_key]=row.updated_at}
  crm.attachCloud(dict,{write},role);
  note('雲端已連線：已載入 '+rows.length+' 所學校的洽談資料。');
 }
 async function write(key,entry){
  if(!user||!['admin','editor'].includes(role))throw Error('目前帳號沒有修改權限');
- const {error}=await client.from('school_map_records').upsert({
-  school_key:key,status:entry.status,notes:entry.notes||[],updated_by:user.id,updated_at:new Date().toISOString()
- },{onConflict:'school_key'});
+ const payload={status:entry.status,notes:entry.notes||[],updated_by:user.id,updated_at:new Date().toISOString()};
+ let data,error;
+ if(revisions[key]){
+   ({data,error}=await client.from('school_map_records').update(payload).eq('school_key',key).eq('updated_at',revisions[key]).select('updated_at').maybeSingle());
+   if(!error&&!data)throw Error('其他同仁已更新此學校，請按「重新同步」取得最新資料後再修改。');
+ }else{
+   ({data,error}=await client.from('school_map_records').insert({...payload,school_key:key}).select('updated_at').single());
+   if(error&&error.code==='23505')throw Error('其他同仁剛建立這所學校的紀錄，請先重新同步。');
+ }
  if(error)throw error;
+ revisions[key]=data.updated_at;
 }
 async function disconnect(){
  if(client)await client.auth.signOut();
