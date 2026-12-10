@@ -123,6 +123,8 @@ async function migrate(){
 async function start(crmApi,allSchools){
  crm=crmApi;schools=allSchools;
  client=makeClient();show();
+ if(arrivingFromEmail||location.hash.includes('error_code='))$('cloudPanel').open=true;
+ if(location.hash.includes('error_code=otp_expired'))note('邀請／驗證信連結已失效。請先修正 Supabase URL Configuration，再重新發出邀請或使用密碼重設。');
  if(!client){note('雲端尚未設定：目前仍使用本機保存。請依 GitHub 的 CLOUD_SETUP.md 連接協會 Supabase 專案。');return}
  $('cloudSignIn').onclick=login;
  $('cloudForgot').onclick=requestPasswordReset;
