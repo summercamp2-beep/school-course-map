@@ -3,5 +3,5 @@
    設定前保持空白，原本 LocalStorage 功能仍可使用。 */
 window.SCHOOL_CLOUD_CONFIG = {
   url: "https://uwyophmhdwxrqjlqahtp.supabase.co",
-  publishableKey: ""
+  publishableKey: "sb_publishable_9gHw6qDFUixdTmDGH7A6vg_RiMeePMp"
 };
