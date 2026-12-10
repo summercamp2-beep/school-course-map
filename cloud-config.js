@@ -2,6 +2,6 @@
    絕對不可填 service_role、secret key、登入密碼或其他機密。
    設定前保持空白，原本 LocalStorage 功能仍可使用。 */
 window.SCHOOL_CLOUD_CONFIG = {
-  url: "",
+  url: "https://uwyophmhdwxrqjlqahtp.supabase.co",
   publishableKey: ""
 };
