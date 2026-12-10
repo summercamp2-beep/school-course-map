@@ -2,6 +2,9 @@
 (function(){
 'use strict';
 let client=null,user=null,role=null,crm=null,schools=[],busy=false,revisions={};
+const returnUrl='https://summercamp2-beep.github.io/school-course-map/';
+const arrivingFromEmail=/(?:^|[&#?])type=(invite|recovery)(?:&|$)/.test(location.hash+'#'+location.search);
+let recoveryMode=arrivingFromEmail;
 const $=id=>document.getElementById(id);
 const note=message=>{if($('cloudNotice'))$('cloudNotice').textContent=message};
 const show=()=>{
@@ -12,6 +15,7 @@ const show=()=>{
  $('cloudWho').textContent=connected?user.email+'（'+({'admin':'管理員','editor':'編輯者','viewer':'唯讀'}[role]||role)+'）':'';
  $('cloudImportLocal').disabled=!connected||role==='viewer';
  $('cloudRefresh').disabled=!connected;
+ if($('cloudPasswordSetup'))$('cloudPasswordSetup').hidden=!connected||!recoveryMode;
 };
 const makeClient=()=>{
  const config=window.SCHOOL_CLOUD_CONFIG||{};
@@ -61,6 +65,33 @@ async function refreshLogin(){
    user=data.user;role=membership.role;show();await load();
  }catch(e){note('雲端登入／讀取失敗：'+e.message)}
 }
+
+async function requestPasswordReset(){
+ if(!client)return;
+ const email=$('cloudEmail').value.trim();
+ if(!email){note('先填寫管理員電子郵件，再按「忘記／尚未設定密碼」。');return}
+ $('cloudForgot').disabled=true;
+ try{
+   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:returnUrl});
+   if(error)throw error;
+   note('若帳號符合資格，將寄出密碼重設信。請打開最新信件，點擊連結回到地圖設定新密碼。');
+ }catch(e){note('無法寄送重設信：'+e.message)}
+ finally{$('cloudForgot').disabled=false}
+}
+async function changePassword(){
+ if(!client||!user){note('請先使用新的邀請信或重設信開啟本地圖，再設定密碼。');return}
+ const a=$('cloudNewPassword').value,b=$('cloudConfirmPassword').value;
+ if(a.length<12){note('新密碼至少12個字元。');return}
+ if(a!==b){note('兩次輸入的新密碼不一致。');return}
+ $('cloudUpdatePassword').disabled=true;
+ try{
+   const {error}=await client.auth.updateUser({password:a});
+   if(error)throw error;
+   $('cloudNewPassword').value='';$('cloudConfirmPassword').value='';
+   recoveryMode=false;show();note('密碼設定完成！你已登入學校雲端管理系統。');
+ }catch(e){note('密碼設定失敗：'+e.message)}
+ finally{$('cloudUpdatePassword').disabled=false}
+}
 async function login(){
  if(busy)return;
  const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;
@@ -94,12 +125,19 @@ async function start(crmApi,allSchools){
  client=makeClient();show();
  if(!client){note('雲端尚未設定：目前仍使用本機保存。請依 GitHub 的 CLOUD_SETUP.md 連接協會 Supabase 專案。');return}
  $('cloudSignIn').onclick=login;
+ $('cloudForgot').onclick=requestPasswordReset;
+ $('cloudUpdatePassword').onclick=changePassword;
+ $('cloudCancelPassword').onclick=()=>{recoveryMode=false;show()};
  $('cloudPassword').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
  $('cloudSignOut').onclick=disconnect;
  $('cloudRefresh').onclick=()=>load().catch(e=>note('同步失敗：'+e.message));
  $('cloudImportLocal').onclick=migrate;
- const {data:{subscription}}=client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){user=null;role=null;crm.detachCloud();show()}});
+ client.auth.onAuthStateChange((event)=>{
+   if(event==='PASSWORD_RECOVERY'){recoveryMode=true;setTimeout(()=>refreshLogin(),0)}
+   if(event==='SIGNED_OUT'){user=null;role=null;recoveryMode=false;crm.detachCloud();show()}
+ });
  await refreshLogin();
+ if(arrivingFromEmail&&user){recoveryMode=true;show();note('邀請／重設連結已驗證。請在「設定新的登入密碼」輸入新密碼並儲存。')}
 }
 window.SCHOOL_CLOUD={start,isConnected:()=>!!user,canEdit:()=>!user||role!=='viewer'};
 })();
